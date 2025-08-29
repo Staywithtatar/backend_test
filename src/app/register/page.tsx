@@ -99,6 +99,8 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -157,8 +159,14 @@ export default function RegisterPage() {
       );
 
       if (success) {
-        // Registration successful - user can now login
-        // You can add a success message or redirect logic here
+        // Registration successful
+        setIsSuccess(true);
+        setSuccessMessage('สมัครสมาชิกสำเร็จแล้ว! กำลังนำทางไปยังหน้าล็อกอิน...');
+        
+        // Redirect to login page after 2 seconds
+        setTimeout(() => {
+          window.location.href = '/login';
+        }, 2000);
       }
     } catch (error) {
       console.error('Registration error:', error);
@@ -185,106 +193,141 @@ export default function RegisterPage() {
         </div>
 
         {/* Form */}
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4">
-            {/* Name Fields */}
-            <div className="grid grid-cols-2 gap-4">
-              <RegisterInput
-                label="ชื่อ"
-                type="text"
-                placeholder="ชื่อ"
-                value={formData.firstName}
-                onChange={(value) => handleInputChange('firstName', value)}
-                error={errors.firstName}
-                required
-              />
-              <RegisterInput
-                label="นามสกุล"
-                type="text"
-                placeholder="นามสกุล"
-                value={formData.lastName}
-                onChange={(value) => handleInputChange('lastName', value)}
-                error={errors.lastName}
-                required
-              />
-            </div>
-
-            {/* Email */}
-            <RegisterInput
-              label="อีเมล"
-              type="email"
-              placeholder="your@email.com"
-              value={formData.email}
-              onChange={(value) => handleInputChange('email', value)}
-              error={errors.email}
-              required
-            />
-
-            {/* Password Fields */}
-            <div className="grid grid-cols-2 gap-4">
-              <RegisterInput
-                label="รหัสผ่าน"
-                type={showPassword ? "text" : "password"}
-                placeholder="รหัสผ่าน"
-                value={formData.password}
-                onChange={(value) => handleInputChange('password', value)}
-                error={errors.password}
-                required
-                showPasswordToggle={true}
-                onTogglePassword={() => setShowPassword(!showPassword)}
-                isPasswordVisible={showPassword}
-              />
-              <RegisterInput
-                label="ยืนยันรหัสผ่าน"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="ยืนยันรหัสผ่าน"
-                value={formData.confirmPassword}
-                onChange={(value) => handleInputChange('confirmPassword', value)}
-                error={errors.confirmPassword}
-                required
-                showPasswordToggle={true}
-                onTogglePassword={() => setShowConfirmPassword(!showConfirmPassword)}
-                isPasswordVisible={showConfirmPassword}
-              />
-            </div>
-          </div>
-
-          {/* General Error */}
-          {errors.general && (
-            <div className="rounded-md bg-red-50 p-4">
-              <p className="text-sm text-red-600">{errors.general}</p>
-            </div>
-          )}
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl"
-          >
-            {isLoading ? (
-              <div className="flex items-center">
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                กำลังลงทะเบียน...
+        {!isSuccess ? (
+          <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+            <div className="space-y-4">
+              {/* Name Fields */}
+              <div className="grid grid-cols-2 gap-4">
+                <RegisterInput
+                  label="ชื่อ"
+                  type="text"
+                  placeholder="ชื่อ"
+                  value={formData.firstName}
+                  onChange={(value) => handleInputChange('firstName', value)}
+                  error={errors.firstName}
+                  required
+                />
+                <RegisterInput
+                  label="นามสกุล"
+                  type="text"
+                  placeholder="นามสกุล"
+                  value={formData.lastName}
+                  onChange={(value) => handleInputChange('lastName', value)}
+                  error={errors.lastName}
+                  required
+                />
               </div>
-            ) : (
-              'สร้างบัญชี'
-            )}
-          </button>
 
-          {/* Login Link */}
-          <div className="text-center">
-            <p className="text-sm text-gray-600">
-              มีบัญชีอยู่แล้ว?{' '}
+              {/* Email */}
+              <RegisterInput
+                label="อีเมล"
+                type="email"
+                placeholder="your@email.com"
+                value={formData.email}
+                onChange={(value) => handleInputChange('email', value)}
+                error={errors.email}
+                required
+              />
+
+              {/* Password Fields */}
+              <div className="grid grid-cols-2 gap-4">
+                <RegisterInput
+                  label="รหัสผ่าน"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="รหัสผ่าน"
+                  value={formData.password}
+                  onChange={(value) => handleInputChange('password', value)}
+                  error={errors.password}
+                  required
+                  showPasswordToggle={true}
+                  onTogglePassword={() => setShowPassword(!showPassword)}
+                  isPasswordVisible={showPassword}
+                />
+                <RegisterInput
+                  label="ยืนยันรหัสผ่าน"
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder="ยืนยันรหัสผ่าน"
+                  value={formData.confirmPassword}
+                  onChange={(value) => handleInputChange('confirmPassword', value)}
+                  error={errors.confirmPassword}
+                  required
+                  showPasswordToggle={true}
+                  onTogglePassword={() => setShowConfirmPassword(!showConfirmPassword)}
+                  isPasswordVisible={showConfirmPassword}
+                />
+              </div>
+            </div>
+
+            {/* General Error */}
+            {errors.general && (
+              <div className="rounded-md bg-red-50 p-4">
+                <p className="text-sm text-red-600">{errors.general}</p>
+              </div>
+            )}
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl"
+            >
+              {isLoading ? (
+                <div className="flex items-center">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  กำลังลงทะเบียน...
+                </div>
+              ) : (
+                'สร้างบัญชี'
+              )}
+            </button>
+
+            {/* Login Link */}
+            <div className="text-center">
+              <p className="text-sm text-gray-600">
+                มีบัญชีอยู่แล้ว?{' '}
+                <Link 
+                  href="/login" 
+                  className="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-200"
+                >
+                  เข้าสู่ระบบ
+                </Link>
+              </p>
+            </div>
+          </form>
+        ) : (
+          /* Success Message */
+          <div className="mt-8 space-y-6">
+            <div className="rounded-md bg-green-50 p-6 text-center">
+              <div className="mx-auto h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <svg className="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-medium text-green-800 mb-2">
+                สมัครสมาชิกสำเร็จ!
+              </h3>
+              <p className="text-sm text-green-700 mb-4">
+                {successMessage}
+              </p>
+              <div className="animate-pulse">
+                <div className="inline-flex items-center text-sm text-green-600">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-green-600 mr-2"></div>
+                  กำลังนำทางไปยังหน้าล็อกอิน...
+                </div>
+              </div>
+            </div>
+            
+            {/* Manual Login Link */}
+            <div className="text-center">
               <Link 
                 href="/login" 
-                className="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-200"
+                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-blue-700 bg-blue-100 hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
               >
-                เข้าสู่ระบบ
+                ไปยังหน้าล็อกอินทันที
               </Link>
-            </p>
+            </div>
           </div>
-        </form>
+        )}
       </div>
     </div>
   );
