@@ -9,6 +9,7 @@ import { shiftsApi, Shift, ShiftAssignment } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import toast from 'react-hot-toast';
 import { ChevronLeft, ChevronRight, Users, Calendar, Plus } from '@/components/ui/Icons';
+import { MoonIcon } from '@heroicons/react/24/outline';
 
 const HeadNurseShiftsCalendar = () => {
   const { user } = useAuth();
@@ -148,13 +149,13 @@ const HeadNurseShiftsCalendar = () => {
   const getShiftTypeIcon = (shiftType: string) => {
     switch (shiftType) {
       case 'morning':
-        return '🌅';
+        return <span className="text-lg">🌅</span>;
       case 'afternoon':
-        return '☀️';
+        return <span className="text-lg">☀️</span>;
       case 'night':
-        return '🌙';
+        return  <MoonIcon className="w-6 h-6 text-primary-600" />
       default:
-        return '⏰';
+        return <span className="text-lg">⏰</span>;
     }
   };
 
@@ -357,7 +358,7 @@ const HeadNurseShiftsCalendar = () => {
                       >
                         {/* Shift Info */}
                         <div className="flex items-center space-x-1 mb-2">
-                          <span className="text-lg">{getShiftTypeIcon(item.shift.shift_type)}</span>
+                          {getShiftTypeIcon(item.shift.shift_type)}
                           <Badge 
                             variant={getShiftTypeColor(item.shift.shift_type) as 'primary' | 'success' | 'warning' | 'purple'}
                             size="sm"

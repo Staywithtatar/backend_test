@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import { Calendar, Clock, MapPin, FileText, Plus, Trash2, AlertCircle } from '@/components/ui/Icons';
 import toast from 'react-hot-toast';
+import { MoonIcon, SunIcon, ClockIcon } from '@heroicons/react/24/outline';
 
 export default function NurseLeaveRequest() {
   const { user } = useAuth();
@@ -96,13 +97,13 @@ export default function NurseLeaveRequest() {
   const getShiftTypeIcon = (shiftType: string) => {
     switch (shiftType) {
       case 'morning':
-        return '🌅';
+        return <span className="text-2xl">🌅</span>;
       case 'afternoon':
-        return '☀️';
+        return <SunIcon className="w-6 h-6 text-primary-600" />
       case 'night':
-        return '🌙';
+        return <MoonIcon className="w-6 h-6 text-primary-600" />
       default:
-        return '⏰';
+        return <ClockIcon className="w-6 h-6 text-primary-600" />
     }
   };
 
@@ -122,13 +123,13 @@ export default function NurseLeaveRequest() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'pending':
-        return '⏳';
+        return <span className="text-lg">⏳</span>;
       case 'approved':
-        return '✅';
+        return <span className="text-lg">✅</span>;
       case 'rejected':
-        return '❌';
+        return <span className="text-lg">❌</span>;
       default:
-        return '⏰';
+        return <span className="text-lg">⏰</span>;
     }
   };
 
@@ -170,15 +171,7 @@ export default function NurseLeaveRequest() {
   return (
     <Layout userRole="nurse" userName={user?.name || ''}>
       <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">ขออนุมัติลา</h1>
-            <p className="text-lg text-gray-600">
-              ขออนุมัติลาสำหรับเวรที่ได้รับมอบหมาย
-            </p>
-          </div>
-        </div>
+        
 
         {/* Request Form */}
         {showRequestForm && (

@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button';
 
 import { Calendar, Clock, MapPin, TrendingUp, Filter, ChevronLeft, ChevronRight } from '@/components/ui/Icons';
 import toast from 'react-hot-toast';
+import { MoonIcon, SunIcon, ClockIcon } from '@heroicons/react/24/outline';
 
 export default function NurseSchedule() {
   const { user } = useAuth();
@@ -148,13 +149,13 @@ export default function NurseSchedule() {
   const getShiftTypeIcon = (shiftType: string) => {
     switch (shiftType) {
       case 'morning':
-        return '🌅';
-      case 'afternoon':
-        return '☀️';
-      case 'night':
-        return '🌙';
-      default:
-        return '⏰';
+        return <span className="text-sm">🌅</span>;
+        case 'afternoon':
+          return <SunIcon className="w-6 h-6 text-primary-600" />
+        case 'night':
+          return <MoonIcon className="w-6 h-6 text-primary-600" />
+        default:
+          return <ClockIcon className="w-6 h-6 text-primary-600" />
     }
   };
 
@@ -336,7 +337,7 @@ export default function NurseSchedule() {
                         title={`${getShiftTypeText(shift.shift_type || shift.shift?.shift_type || '')} - ${getStatusText(shift.status)}`}
                       >
                         <div className="flex items-center space-x-1 mb-1">
-                          <span className="text-sm">{getShiftTypeIcon(shift.shift_type || shift.shift?.shift_type || '')}</span>
+                          {getShiftTypeIcon(shift.shift_type || shift.shift?.shift_type || '')}
                           <span className="truncate font-medium">
                             {getShiftTypeText(shift.shift_type || shift.shift?.shift_type || '')}
                           </span>

@@ -25,19 +25,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const baseClasses = 'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group';
     
     const variants = {
-      primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-sm hover:shadow-lg hover:-translate-y-0.5',
-      secondary: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-sm hover:shadow-lg hover:-translate-y-0.5',
-      outline: 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 focus:ring-primary-500 shadow-sm hover:shadow-md',
+      primary: 'bg-primary-navy text-white hover:bg-primary-gradient-start focus:ring-primary-navy shadow-sm hover:shadow-lg hover:-translate-y-0.5',
+      secondary: 'bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-500 shadow-sm hover:shadow-md',
+      outline: 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 focus:ring-primary-navy shadow-sm hover:shadow-md',
       ghost: 'text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus:ring-gray-500',
-      danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm hover:shadow-lg hover:-translate-y-0.5',
-      success: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-sm hover:shadow-lg hover:-translate-y-0.5',
-      warning: 'bg-amber-600 text-white hover:bg-amber-700 focus:ring-amber-500 shadow-sm hover:shadow-lg hover:-translate-y-0.5'
+      danger: 'bg-error-red text-white hover:bg-red-700 focus:ring-error-red shadow-sm hover:shadow-lg hover:-translate-y-0.5',
+      success: 'bg-success-green text-white hover:bg-emerald-700 focus:ring-success-green shadow-sm hover:shadow-lg hover:-translate-y-0.5',
+      warning: 'bg-warning-amber text-white hover:bg-amber-700 focus:ring-warning-amber shadow-sm hover:shadow-lg hover:-translate-y-0.5'
     };
     
     const sizes = {
       xs: 'px-2 py-1 text-xs',
       sm: 'px-3 py-2 text-sm',
-      md: 'px-4 py-2 text-sm',
+      md: 'px-4 py-2.5 text-sm',
       lg: 'px-6 py-3 text-base',
       xl: 'px-8 py-4 text-lg'
     };
@@ -87,7 +87,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
         )}
 
-        {/* Hover Effect Overlay */}
+        {/* Enhanced Hover Effect Overlay */}
         <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </button>
     );

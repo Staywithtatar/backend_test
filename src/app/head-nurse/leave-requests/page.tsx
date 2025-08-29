@@ -115,13 +115,7 @@ const HeadNurseLeaveRequests = () => {
   return (
     <Layout userRole="head-nurse" userName={user?.name || ''}>
       <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">จัดการคำขอลา</h1>
-            <p className="text-lg text-gray-600">อนุมัติหรือปฏิเสธคำขอลาของพยาบาล</p>
-          </div>
-        </div>
+        
 
         {/* Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

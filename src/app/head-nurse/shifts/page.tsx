@@ -5,9 +5,9 @@ import Layout from '@/components/layout/Layout';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import { shiftsApi, Shift, formatDate, formatTime } from '@/lib/api';
-import { } from '@/components/ui/Icons';
 import { useAuth } from '@/contexts/AuthContext';
 import toast from 'react-hot-toast';
+import { MoonIcon, SunIcon, ClockIcon } from '@heroicons/react/24/outline';
 
 const HeadNurseShifts = () => {
   const { user } = useAuth();
@@ -137,13 +137,13 @@ const HeadNurseShifts = () => {
   const getShiftTypeIcon = (shiftType: string) => {
     switch (shiftType) {
       case 'morning':
-        return '🌅';
+        return <span className="text-xl">🌅</span>;
       case 'afternoon':
-        return '☀️';
+        return <SunIcon className="w-6 h-6 text-primary-600" />
       case 'night':
-        return '🌙';
+        return <MoonIcon className="w-6 h-6 text-primary-600" />
       default:
-        return '⏰';
+        return <ClockIcon className="w-6 h-6 text-primary-600" />
     }
   };
 
@@ -165,10 +165,7 @@ const HeadNurseShifts = () => {
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">ปฏิทินเวรทั้งหมด</h1>
-            <p className="text-gray-600">ดูปฏิทินเวรของพยาบาลทุกคนในแผนกต่างๆ</p>
-          </div>
+          
           <div className="mt-4 lg:mt-0 space-x-2">
             <Button
               onClick={() => window.location.href = '/head-nurse/shifts/calendar'}

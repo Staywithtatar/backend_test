@@ -7,8 +7,9 @@ import Layout from '@/components/layout/Layout';
 import Card, { CardHeader, CardTitle, CardSubtitle, CardContent, CardFooter } from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
-import { Calendar, Users, CheckCircle, FileText, Plus, Eye } from '@/components/ui/Icons';
+import { Calendar, Users, CheckCircle, FileText, Plus, Eye, Users as UsersIcon, Calendar as CalendarIcon, CheckCircle as CheckCircleIcon, FileText as FileTextIcon } from '@/components/ui/Icons';
 import toast from 'react-hot-toast';
+import { MoonIcon, SunIcon, ClockIcon } from '@heroicons/react/24/outline';
 
 // KPI Card Component
 const KPICard = ({ 
@@ -62,7 +63,7 @@ const KPICard = ({
           )}
         </div>
         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${iconBgClasses[color]}`}>
-          <span className="text-2xl">{icon}</span>
+          {icon}
         </div>
       </div>
     </Card>
@@ -121,13 +122,13 @@ export default function HeadNurseDashboard() {
   const getShiftTypeIcon = (shiftType: string) => {
     switch (shiftType) {
       case 'morning':
-        return '🌅';
-      case 'afternoon':
-        return '☀️';
-      case 'night':
-        return '🌙';
-      default:
-        return '⏰';
+        return <span className="text-xl">🌅</span>;
+        case 'afternoon':
+          return <SunIcon className="w-6 h-6 text-primary-600" />
+        case 'night':
+          return <MoonIcon className="w-6 h-6 text-primary-600" />
+        default:
+          return <ClockIcon className="w-6 h-6 text-primary-600" />
     }
   };
 
@@ -199,10 +200,7 @@ export default function HeadNurseDashboard() {
         <div className="max-w-7xl mx-auto space-y-6">
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">แดชบอร์ดหัวหน้าพยาบาล</h1>
-              <p className="text-lg text-gray-600">ภาพรวมการจัดการเวรและบุคลากร</p>
-            </div>
+            
             <div className="mt-4 lg:mt-0 flex space-x-3">
               <Button
                 onClick={() => window.location.href = '/head-nurse/shifts'}
@@ -231,7 +229,7 @@ export default function HeadNurseDashboard() {
               subtitle="คน"
               trend="+5%"
               trendDirection="up"
-              icon="👥"
+              icon={<UsersIcon className="w-6 h-6 text-emerald-600" />}
               color="emerald"
               onClick={() => window.location.href = '/head-nurse/assignments'}
             />
@@ -241,7 +239,7 @@ export default function HeadNurseDashboard() {
               subtitle="เวร"
               trend="+12%"
               trendDirection="up"
-              icon="📅"
+              icon={<CalendarIcon className="w-6 h-6 text-primary-600" />}
               color="primary"
               onClick={() => window.location.href = '/head-nurse/shifts'}
             />
@@ -251,7 +249,7 @@ export default function HeadNurseDashboard() {
               subtitle="รายการ"
               trend="+8%"
               trendDirection="up"
-              icon="✅"
+              icon={<CheckCircleIcon className="w-6 h-6 text-emerald-600" />}
               color="emerald"
               onClick={() => window.location.href = '/head-nurse/assignments'}
             />
@@ -261,7 +259,7 @@ export default function HeadNurseDashboard() {
               subtitle="คำขอ"
               trend="-3%"
               trendDirection="down"
-              icon="📝"
+              icon={<FileTextIcon className="w-6 h-6 text-amber-600" />}
               color="amber"
               onClick={() => window.location.href = '/head-nurse/leave-requests'}
             />
@@ -300,7 +298,7 @@ export default function HeadNurseDashboard() {
                         >
                           <div className="flex items-center space-x-4">
                             <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${getShiftTypeBgColor(shift.shift_type)}`}>
-                              <span className="text-xl">{getShiftTypeIcon(shift.shift_type)}</span>
+                              {getShiftTypeIcon(shift.shift_type)}
                             </div>
                             <div>
                               <p className="font-medium text-gray-900">

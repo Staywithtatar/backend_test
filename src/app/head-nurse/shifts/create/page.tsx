@@ -23,10 +23,10 @@ const CreateShift = () => {
   const [loading, setLoading] = useState(false);
 
   const shiftTypes = [
-    { value: 'morning', label: 'เช้า (08:00-16:00)', startTime: '08:00', endTime: '16:00', icon: '🌅' },
-    { value: 'afternoon', label: 'บ่าย (16:00-00:00)', startTime: '16:00', endTime: '00:00', icon: '☀️' },
-    { value: 'night', label: 'ดึก (00:00-08:00)', startTime: '00:00', endTime: '08:00', icon: '🌙' },
-    { value: 'custom', label: 'กำหนดเอง', startTime: '', endTime: '', icon: '⏰' }
+    { value: 'morning', label: 'เช้า (08:00-16:00)', startTime: '08:00', endTime: '16:00', icon: <span className="text-2xl">🌅</span> },
+    { value: 'afternoon', label: 'บ่าย (16:00-00:00)', startTime: '16:00', endTime: '00:00', icon: <span className="text-2xl">☀️</span> },
+    { value: 'night', label: 'ดึก (00:00-08:00)', startTime: '00:00', endTime: '08:00', icon: <span className="text-2xl">🌙</span> },
+    { value: 'custom', label: 'กำหนดเอง', startTime: '', endTime: '', icon: <span className="text-2xl">⏰</span> }
   ];
 
   const departments = [

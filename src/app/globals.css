@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,6 +7,12 @@
 
 :root {
   /* Medical Professional Theme - Primary Colors */
+  --primary-navy: #0f4c75;
+  --primary-gradient-start: #0d3f63;
+  --primary-gradient-end: #051a2e;
+  --primary-blue-light: #3b82f6;
+  
+  /* Legacy Primary Colors */
   --primary-50: #f0f7ff;
   --primary-100: #e0f0ff;
   --primary-200: #bae0ff;
@@ -17,7 +24,13 @@
   --primary-800: #08253f;
   --primary-900: #051a2e;
 
-  /* Accent Colors */
+  /* Status Colors */
+  --success-green: #047857;
+  --warning-amber: #d97706;
+  --error-red: #dc2626;
+  --special-purple: #7c3aed;
+  
+  /* Legacy Accent Colors */
   --emerald-50: #ecfdf5;
   --emerald-100: #d1fae5;
   --emerald-500: #047857; /* Success/Active shifts */
@@ -75,7 +88,7 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
@@ -169,7 +182,7 @@ a {
     radial-gradient(circle at 75% 75%, rgba(4, 120, 87, 0.03) 0%, transparent 50%);
 }
 
-/* Enterprise micro-animations */
+/* Enhanced Enterprise micro-animations */
 .btn-primary {
   @apply relative overflow-hidden transition-all duration-300;
 }
@@ -198,19 +211,440 @@ a {
   100% { background-position: -200% 0; }
 }
 
-/* Enterprise gradients */
+/* Enhanced Enterprise gradients */
 .gradient-primary {
-  background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+  background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-gradient-end) 100%);
 }
 
 .gradient-success {
-  background: linear-gradient(135deg, var(--emerald-500) 0%, var(--emerald-600) 100%);
+  background: linear-gradient(135deg, var(--success-green) 0%, var(--emerald-600) 100%);
 }
 
 .gradient-warning {
-  background: linear-gradient(135deg, var(--amber-500) 0%, var(--amber-600) 100%);
+  background: linear-gradient(135deg, var(--warning-amber) 0%, var(--amber-600) 100%);
 }
 
 .gradient-error {
-  background: linear-gradient(135deg, var(--red-500) 0%, var(--red-600) 100%);
+  background: linear-gradient(135deg, var(--error-red) 0%, var(--red-600) 100%);
+}
+
+/* New Utility Classes */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+.btn-hover {
+  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+}
+
+.nav-hover {
+  @apply transition-colors duration-200 hover:bg-white hover:bg-opacity-10;
+}
+
+/* Medical Theme Specific */
+.medical-card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-100;
+}
+
+.medical-input {
+  @apply rounded-lg border-gray-300 focus:ring-2 focus:ring-primary-navy focus:border-primary-navy;
+}
+
+.medical-button {
+  @apply bg-primary-navy hover:bg-primary-gradient-start text-white font-medium rounded-lg transition-all duration-200;
+}
+
+/* Status Colors */
+.status-success {
+  @apply bg-success-green text-white;
+}
+
+.status-warning {
+  @apply bg-warning-amber text-white;
+}
+
+.status-error {
+  @apply bg-error-red text-white;
+}
+
+.status-purple {
+  @apply bg-special-purple text-white;
+}
+
+/* Responsive Utilities */
+.responsive-container {
+  @apply px-3 sm:px-4 md:px-6 lg:px-8;
+}
+
+.responsive-text {
+  @apply text-xs sm:text-sm md:text-base lg:text-lg;
+}
+
+.responsive-heading {
+  @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl;
+}
+
+.responsive-spacing {
+  @apply space-y-3 sm:space-y-4 md:space-y-6 lg:space-y-8;
+}
+
+.responsive-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6 lg:gap-8;
+}
+
+/* Mobile-First Responsive Patterns */
+.mobile-card {
+  @apply p-3 sm:p-4 md:p-6;
+}
+
+.mobile-button {
+  @apply px-3 py-2 sm:px-4 sm:py-2.5 md:px-6 md:py-3;
+}
+
+.mobile-input {
+  @apply px-3 py-2 sm:px-4 sm:py-2.5;
+}
+
+.mobile-text {
+  @apply text-xs sm:text-sm md:text-base;
+}
+
+/* Touch-Friendly Elements */
+.touch-friendly {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+.touch-target {
+  @apply p-2 sm:p-3;
+}
+
+/* Responsive Navigation */
+.mobile-nav {
+  @apply fixed inset-0 z-50 lg:relative lg:z-auto;
+}
+
+.mobile-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden;
+}
+
+/* Responsive Tables */
+.responsive-table {
+  @apply overflow-x-auto;
+}
+
+.responsive-table table {
+  @apply min-w-full;
+}
+
+.responsive-table th,
+.responsive-table td {
+  @apply px-2 py-2 sm:px-3 sm:py-3 md:px-4 md:py-4;
+}
+
+/* Responsive Forms */
+.responsive-form {
+  @apply space-y-3 sm:space-y-4 md:space-y-6;
+}
+
+.responsive-form-group {
+  @apply space-y-1 sm:space-y-2;
+}
+
+/* Responsive Cards */
+.responsive-card {
+  @apply p-3 sm:p-4 md:p-6 lg:p-8;
+}
+
+.responsive-card-header {
+  @apply pb-2 sm:pb-3 md:pb-4;
+}
+
+.responsive-card-content {
+  @apply space-y-2 sm:space-y-3 md:space-y-4;
+}
+
+/* Responsive Buttons */
+.responsive-button-group {
+  @apply flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3;
+}
+
+.responsive-button {
+  @apply w-full sm:w-auto;
+}
+
+/* Responsive Icons */
+.responsive-icon {
+  @apply w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6;
+}
+
+.responsive-icon-sm {
+  @apply w-3 h-3 sm:w-4 sm:h-4;
+}
+
+.responsive-icon-lg {
+  @apply w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8;
+}
+
+/* Responsive Spacing */
+.responsive-margin {
+  @apply m-2 sm:m-3 md:m-4 lg:m-6;
+}
+
+.responsive-padding {
+  @apply p-2 sm:p-3 md:p-4 lg:p-6;
+}
+
+.responsive-gap {
+  @apply gap-2 sm:gap-3 md:gap-4 lg:gap-6;
+}
+
+/* Responsive Typography */
+.responsive-title {
+  @apply text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold;
+}
+
+.responsive-subtitle {
+  @apply text-sm sm:text-base md:text-lg text-gray-600;
+}
+
+.responsive-body {
+  @apply text-xs sm:text-sm md:text-base;
+}
+
+/* Responsive Layout */
+.responsive-sidebar {
+  @apply fixed lg:relative z-40;
+}
+
+.responsive-main {
+  @apply w-full lg:ml-0;
+}
+
+.responsive-header {
+  @apply sticky top-0 z-50;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 640px) {
+  .mobile-only {
+    display: block;
+  }
+  
+  .desktop-only {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .mobile-only {
+    display: none;
+  }
+  
+  .desktop-only {
+    display: block;
+  }
+}
+
+/* Responsive Animations */
+@media (prefers-reduced-motion: reduce) {
+  .card-hover,
+  .btn-hover,
+  .nav-hover {
+    @apply transition-none transform-none;
+  }
+  
+  .card-hover:hover,
+  .btn-hover:hover {
+    @apply shadow-none -translate-y-0;
+  }
+}
+
+/* ===== NEW ENHANCED ANIMATIONS & FEATURES ===== */
+
+/* Sidebar Transitions */
+.sidebar-transition {
+  @apply transition-transform duration-300 ease-in-out;
+}
+
+.menu-item-hover {
+  @apply transition-all duration-200 hover:scale-105;
+}
+
+/* Dropdown Animations */
+.dropdown-enter {
+  @apply transform opacity-0 scale-95;
+  transition: all 150ms ease-out;
+}
+
+.dropdown-enter-active {
+  @apply opacity-100 scale-100;
+}
+
+/* Glass Morphism Effects */
+.glass-morphism {
+  @apply bg-white/80 backdrop-blur-xl border border-white/10;
+}
+
+.glass-morphism-dark {
+  @apply bg-slate-900/80 backdrop-blur-xl border border-slate-700/50;
+}
+
+/* Enhanced Hover Effects */
+.hover-lift {
+  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+}
+
+.hover-glow {
+  @apply transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25;
+}
+
+.hover-scale {
+  @apply transition-transform duration-200 hover:scale-105;
+}
+
+/* Notification Badge Animations */
+.notification-badge {
+  @apply animate-pulse;
+}
+
+.notification-badge:hover {
+  @apply animate-bounce;
+}
+
+/* User Menu Animations */
+.user-menu-enter {
+  @apply transform opacity-0 scale-95 translate-y-2;
+  transition: all 200ms ease-out;
+}
+
+.user-menu-enter-active {
+  @apply opacity-100 scale-100 translate-y-0;
+}
+
+/* Sidebar Navigation Animations */
+.nav-item-active {
+  @apply bg-blue-600 text-white shadow-lg shadow-blue-500/25;
+}
+
+.nav-item-hover {
+  @apply hover:bg-slate-700/50 hover:text-white transition-all duration-200;
+}
+
+/* Mobile Sidebar Overlay */
+.mobile-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden;
+}
+
+/* Enhanced Button States */
+.btn-enhanced {
+  @apply transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25 active:scale-95;
+}
+
+.btn-enhanced:focus {
+  @apply ring-2 ring-blue-500 ring-offset-2 outline-none;
+}
+
+/* Page Header Animations */
+.page-header-enter {
+  @apply transform opacity-0 translate-y-4;
+  transition: all 300ms ease-out;
+}
+
+.page-header-enter-active {
+  @apply opacity-100 translate-y-0;
+}
+
+/* Content Fade In */
+.content-fade-in {
+  @apply animate-fade-in duration-500;
+}
+
+/* Slide In Animations */
+.slide-in-from-top {
+  @apply animate-slide-in-from-top duration-200;
+}
+
+.slide-in-from-left {
+  @apply animate-slide-in-from-left duration-200;
+}
+
+.slide-in-from-right {
+  @apply animate-slide-in-from-right duration-200;
+}
+
+/* Enhanced Focus States */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+}
+
+.focus-ring-white {
+  @apply focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-800;
+}
+
+/* Touch Feedback */
+.touch-feedback {
+  @apply active:scale-95 transition-transform duration-150;
+}
+
+/* Loading States */
+.loading-shimmer {
+  @apply animate-pulse bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200;
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Enhanced Shadows */
+.shadow-soft {
+  @apply shadow-sm;
+}
+
+.shadow-medium {
+  @apply shadow-md;
+}
+
+.shadow-strong {
+  @apply shadow-lg;
+}
+
+.shadow-glow {
+  @apply shadow-lg shadow-blue-500/25;
+}
+
+/* Responsive Animations */
+@media (max-width: 768px) {
+  .mobile-animate {
+    @apply transition-all duration-200;
+  }
+}
+
+@media (min-width: 769px) {
+  .desktop-animate {
+    @apply transition-all duration-300;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-transition,
+  .menu-item-hover,
+  .hover-lift,
+  .hover-glow,
+  .hover-scale,
+  .notification-badge,
+  .user-menu-enter,
+  .nav-item-hover,
+  .btn-enhanced,
+  .page-header-enter,
+  .content-fade-in,
+  .slide-in-from-top,
+  .slide-in-from-left,
+  .slide-in-from-right,
+  .touch-feedback {
+    @apply transition-none transform-none animate-none;
+  }
+  
+  .hover-lift:hover,
+  .hover-scale:hover {
+    @apply shadow-none -translate-y-0 scale-100;
+  }
 }

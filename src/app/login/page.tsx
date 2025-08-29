@@ -1,53 +1,101 @@
 'use client';
 
-import { useState } from 'react';
-import { useAuth } from '../../contexts/AuthContext';
-import Button from '../../components/ui/Button';
-import Input from '../../components/ui/Input';
-import Card from '../../components/ui/Card';
-import { Eye, EyeOff, User, Lock, AlertCircle } from '../../components/ui/Icons';
-import toast from 'react-hot-toast';
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { useAuth } from '@/contexts/AuthContext';
+
+// Custom Input Component for Login
+const LoginInput: React.FC<{
+  label: string;
+  type: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+  required?: boolean;
+  icon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+}> = ({ label, type, placeholder, value, onChange, error, required = false, icon, rightIcon }) => {
+  return (
+    <div className="space-y-2">
+      <label className="block text-sm font-medium text-gray-700">
+        {label}
+        {required && <span className="text-red-500 ml-1">*</span>}
+      </label>
+      <div className="relative">
+        {icon && (
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <div className="h-5 w-5 text-gray-400">
+              {icon}
+            </div>
+          </div>
+        )}
+        <input
+          type={type}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          required={required}
+          className={`
+            block w-full px-4 py-3 border rounded-lg shadow-sm placeholder-gray-400
+            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+            transition-colors duration-200
+            ${icon ? 'pl-10' : ''}
+            ${rightIcon ? 'pr-10' : ''}
+            ${error 
+              ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+              : 'border-gray-300 hover:border-gray-400'
+            }
+          `}
+        />
+        {rightIcon && (
+          <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+            {rightIcon}
+          </div>
+        )}
+      </div>
+      {error && (
+        <p className="text-sm text-red-600">{error}</p>
+      )}
+    </div>
+  );
+};
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState<{
-    email?: string;
-    password?: string;
-    general?: string;
-  }>({});
   const { login } = useAuth();
+  
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  });
+  
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error when user starts typing
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: '' }));
+    }
+  };
 
   const validateForm = () => {
-    const newErrors: {
-      email?: string;
-      password?: string;
-      general?: string;
-    } = {};
+    const newErrors: Record<string, string> = {};
 
-    // Clear previous errors
-    setErrors({});
-
-    if (!email.trim()) {
+    if (!formData.email.trim()) {
       newErrors.email = 'กรุณากรอกอีเมล';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'รูปแบบอีเมลไม่ถูกต้อง';
     }
 
-    if (!password) {
+    if (!formData.password) {
       newErrors.password = 'กรุณากรอกรหัสผ่าน';
-    } else if (password.length < 6) {
-      newErrors.password = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
     }
 
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return false;
-    }
-
-    return true;
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -58,152 +106,117 @@ export default function LoginPage() {
     }
 
     setIsLoading(true);
-    setErrors({});
     
     try {
-      const success = await login(email, password);
-      if (success) {
-        toast.success('เข้าสู่ระบบสำเร็จ');
-      } else {
-        setErrors({
-          general: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง'
-        });
-        toast.error('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+      const success = await login(formData.email, formData.password);
+      
+      if (!success) {
+        setErrors({ general: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' });
       }
     } catch (error) {
       console.error('Login error:', error);
-      setErrors({
-        general: 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ กรุณาลองใหม่อีกครั้ง'
-      });
-      toast.error('เกิดข้อผิดพลาดในการเข้าสู่ระบบ');
+      setErrors({ general: 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ กรุณาลองใหม่อีกครั้ง' });
     } finally {
       setIsLoading(false);
     }
   };
 
-  const clearErrors = () => {
-    setErrors({});
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <Card className="p-8 shadow-xl">
-          <div className="text-center mb-8">
-            <div className="mx-auto w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4">
-              <User className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">MediAct</h1>
-            <p className="text-gray-600">ระบบจัดการเวรพยาบาล</p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        {/* Header */}
+        <div className="text-center">
+          <div className="mx-auto h-16 w-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center shadow-lg">
+            <span className="text-2xl font-bold text-white">M</span>
           </div>
+          <h2 className="mt-6 text-3xl font-bold text-gray-900">
+            เข้าสู่ระบบ
+          </h2>
+          <p className="mt-2 text-sm text-gray-600">
+            เข้าสู่ระบบจัดการเวรพยาบาล MediAct
+          </p>
+        </div>
 
-          {/* General Error Message */}
-          {errors.general && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <div className="flex items-center space-x-2">
-                <AlertCircle className="w-5 h-5 text-red-500" />
-                <span className="text-sm text-red-700">{errors.general}</span>
-              </div>
-            </div>
-          )}
+        {/* Form */}
+        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+          <div className="space-y-4">
+            {/* Email */}
+            <LoginInput
+              label="อีเมล"
+              type="email"
+              placeholder="your@email.com"
+              value={formData.email}
+              onChange={(value) => handleInputChange('email', value)}
+              error={errors.email}
+              required
+            />
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                อีเมล
-              </label>
-              <div className="relative">
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errors.email) clearErrors();
-                  }}
-                  onFocus={() => {
-                    if (errors.email) clearErrors();
-                  }}
-                  placeholder="กรอกอีเมลของคุณ"
-                  className={`pl-10 pr-10 ${errors.email ? 'border-red-300 focus:ring-red-500 focus:border-red-500' : ''}`}
-                  required
-                />
-                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-              </div>
-              {errors.email && (
-                <p className="mt-1 text-sm text-red-600 flex items-center space-x-1">
-                  <AlertCircle className="w-4 h-4" />
-                  <span>{errors.email}</span>
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                รหัสผ่าน
-              </label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (errors.password) clearErrors();
-                  }}
-                  onFocus={() => {
-                    if (errors.password) clearErrors();
-                  }}
-                  placeholder="กรอกรหัสผ่านของคุณ"
-                  className={`pl-10 pr-10 ${errors.password ? 'border-red-300 focus:ring-red-500 focus:border-red-500' : ''}`}
-                  required
-                />
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            {/* Password */}
+            <LoginInput
+              label="รหัสผ่าน"
+              type={showPassword ? 'text' : 'password'}
+              placeholder="รหัสผ่าน"
+              value={formData.password}
+              onChange={(value) => handleInputChange('password', value)}
+              error={errors.password}
+              required
+              rightIcon={
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="text-gray-400 hover:text-gray-600 transition-colors duration-200"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? (
+                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21" />
+                    </svg>
+                  ) : (
+                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  )}
                 </button>
-              </div>
-              {errors.password && (
-                <p className="mt-1 text-sm text-red-600 flex items-center space-x-1">
-                  <AlertCircle className="w-4 h-4" />
-                  <span>{errors.password}</span>
-                </p>
-              )}
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3"
-              disabled={isLoading}
-            >
-              {isLoading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
-              ระบบนี้สำหรับเจ้าหน้าที่พยาบาลเท่านั้น
-            </p>
-            <p className="text-xs text-gray-500 mt-2">
-              หากมีปัญหาในการเข้าสู่ระบบ กรุณาติดต่อผู้ดูแลระบบ
-            </p>
-            <div className="mt-4 pt-4 border-t border-gray-200">
-              <p className="text-sm text-gray-600">
-                ยังไม่มีบัญชี?{' '}
-                <button
-                  onClick={() => window.location.href = '/register'}
-                  className="text-blue-600 hover:text-blue-700 font-medium"
-                >
-                  สมัครสมาชิก
-                </button>
-              </p>
-            </div>
+              }
+            />
           </div>
-        </Card>
+
+          {/* General Error */}
+          {errors.general && (
+            <div className="rounded-md bg-red-50 p-4">
+              <p className="text-sm text-red-600">{errors.general}</p>
+            </div>
+          )}
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl"
+          >
+            {isLoading ? (
+              <div className="flex items-center">
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                กำลังเข้าสู่ระบบ...
+              </div>
+            ) : (
+              'เข้าสู่ระบบ'
+            )}
+          </button>
+
+          {/* Register Link */}
+          <div className="text-center">
+            <p className="text-sm text-gray-600">
+              ยังไม่มีบัญชี?{' '}
+              <Link 
+                href="/register" 
+                className="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-200"
+              >
+                สร้างบัญชีใหม่
+              </Link>
+            </p>
+          </div>
+        </form>
       </div>
     </div>
   );

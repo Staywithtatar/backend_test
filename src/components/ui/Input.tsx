@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -25,14 +25,15 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
   id,
   ...props
 }, ref) => {
-  const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+  const generatedId = useId();
+  const inputId = id || generatedId;
 
   const baseClasses = 'transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-0';
   
   const variants = {
-    default: 'border border-gray-300 bg-white focus:border-primary-500 focus:ring-primary-500',
-    filled: 'border-transparent bg-gray-50 focus:bg-white focus:border-primary-500 focus:ring-primary-500',
-    outlined: 'border-2 border-gray-300 bg-white focus:border-primary-500 focus:ring-primary-500'
+    default: 'border border-gray-300 bg-white focus:border-primary-navy focus:ring-primary-navy',
+    filled: 'border-transparent bg-gray-50 focus:bg-white focus:border-primary-navy focus:ring-primary-navy',
+    outlined: 'border-2 border-gray-300 bg-white focus:border-primary-navy focus:ring-primary-navy'
   };
   
   const sizes = {
@@ -47,7 +48,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
     lg: 'w-5 h-5'
   };
 
-  const errorClasses = error ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : '';
+  const errorClasses = error ? 'border-error-red focus:border-error-red focus:ring-error-red' : '';
   const widthClasses = fullWidth ? 'w-full' : '';
   
   return (
@@ -100,7 +101,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
       </div>
       
       {error && (
-        <p className="text-sm text-red-600 flex items-center">
+        <p className="text-sm text-error-red flex items-center">
           <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
           </svg>

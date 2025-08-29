@@ -5,7 +5,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
   padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
   shadow?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-  variant?: 'default' | 'elevated' | 'outlined' | 'gradient';
+  variant?: 'default' | 'elevated' | 'outlined' | 'gradient' | 'medical';
   hover?: boolean;
   gradient?: 'primary' | 'success' | 'warning' | 'danger' | 'purple';
   onClick?: () => void;
@@ -44,10 +44,11 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       default: 'bg-white border border-gray-200',
       elevated: 'bg-white shadow-lg border-0',
       outlined: 'bg-transparent border-2 border-gray-200',
-      gradient: 'bg-gradient-to-br from-white to-gray-50 border-0'
+      gradient: 'bg-gradient-to-br from-blue-50 to-indigo-100 border-0',
+      medical: 'bg-white rounded-xl shadow-sm border border-gray-100'
     };
 
-    const hoverClasses = hover ? 'enterprise-card' : '';
+    const hoverClasses = hover ? 'card-hover' : '';
 
     const gradientClasses = gradient ? `gradient-${gradient}` : '';
 
